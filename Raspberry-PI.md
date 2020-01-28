@@ -51,6 +51,24 @@ Pour la suite nous allons stop les deux services le temps de terminer la configu
 
 ***
 
+## Configuration du serveur DHCP (dnsmasq)
+Nous n'allons pas utiliser le fichier par default, il contient beaucoup d'informations inutiles.
+Nous allons le renommer et ensuite créer un nouveau fichier:
+`sudo mv /etc/dnsmasq.conf /etc/dnsmasq.conf.orig`
+
+`sudo nano /etc/dnsmasq.conf`
+
+Copier la ligne suivante dans le nouveau fichier, ensuite sauvegarder:
+
+`interface=wlan0`
+
+`dhcp-range=192.168.1.60,192.168.1.75,255.255.255.0,24h`
+
+
+
+
+
+
 
 
 

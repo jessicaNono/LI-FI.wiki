@@ -5,42 +5,43 @@
 Pour installer Raspbian qu'il est le système d'exploitation sous Raspberry Pi, il y'a un bon tutoriel sur le site officiel qui detaille toutes les étapes. Le lien: [Installation Raspbian](https://www.raspberrypi.org/documentation/installation/) 
 
 Lorsque c'est fait avant toute chose, il est impératif de "Update" le Système.
-***
+
 `sudo apt-get update`
-***
+
 `sudo apt-get upgrade`
 
-***
+
 Après avoir fait un "Upgrade" il est conseillé de reboot le système avec  **`sudo reboot`**
 
 ## Installation de **hostpad** et **dnsmasq**
 
 Ces deux programmes vous permettront de faire de votre Raspberry Pi un point d'accès sans fil à votre réseau.
 
-***
+
 `sudo apt-get install hostapd`
 
 Hostapd s'appuie sur les protocoles IEEE 802.11 AP et IEEE 802.1X/WPA/WPA2/EAP/RADIUS authentificateur.
 Il permet la création d'un point d'accès Wi-Fi, technologie sans fil utilisée pour se connecter à un réseau informatique.
 
-***
+
 `sudo apt-get install dnsmasq`
 
 Dnsmasq est un serveur léger conçu pour fournir les services DNS, DHCP pour un petit réseau.
 
-***
+
 Pour la suite nous allons stop les deux services le temps de terminer la configuration.
-***
+
 `sudo systemctl stop hostapd`
-***
+
 `sudo systemctl stop dnsmasq`
-***
+
 ## Configuration d'une IP statique pour l'interface wlan0
 
 ### Editer et modifier le fichier de configuration dhcpcd
 `sudo nano /etc/dhcpcd.conf`
 
 ***
+
 `interface wlan0`
 
 `static ip_address=192.168.0.10/24`

@@ -102,8 +102,13 @@ Copier les lignes suivantes dans le nouveau fichier, modifier "Network" et "Pass
 `wpa_passphrase=**PASSWORD**`
 
 
+Maintenant nous devons indiquer au système où se trouve le fichier de configuration:
 
+Nous allons à cet effet éditer le fichier /etc/default/hostapd, décommenter la ligne: #DAEMON_CONF="" et la modifier:
 
+`sudo nano /etc/default/hostapd`
+
+`DAEMON_CONF="/etc/hostapd/hostapd.conf"`
 
 
 

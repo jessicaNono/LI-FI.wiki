@@ -46,6 +46,9 @@ Pour la suite nous allons stop les deux services le temps de terminer la configu
 
 `static ip_address=192.168.1.34/24`
 
+`denyinterfaces eth0`	
+
+`denyinterfaces wlan0`
 ***
 
 ## Configuration du serveur DHCP (dnsmasq)

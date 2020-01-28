@@ -58,11 +58,49 @@ Nous allons le renommer et ensuite créer un nouveau fichier:
 
 `sudo nano /etc/dnsmasq.conf`
 
-Copier la ligne suivante dans le nouveau fichier, ensuite sauvegarder:
+Copier les lignes suivantes dans le nouveau fichier, ensuite sauvegarder:
 
 `interface=wlan0`
 
 `dhcp-range=192.168.1.60,192.168.1.75,255.255.255.0,24h`
+
+
+## Configuration du service hostapd
+
+Nous allons créer un nouveau fichier:
+
+`sudo nano /etc/hostapd/hostapd.conf`
+
+Copier les lignes suivantes dans le nouveau fichier, modifier "Network" et "Password" ensuite sauvegarder:
+
+`interface=wlan0`
+
+`bridge=br0`
+
+`hw_mode=g`
+
+`channel=7`
+
+`wmm_enabled=0`
+
+`macaddr_acl=0`
+
+`auth_algs=1`
+
+`ignore_broadcast_ssid=0`
+
+`wpa=2`
+
+`wpa_key_mgmt=WPA-PSK`
+
+`wpa_pairwise=TKIP`
+
+`rsn_pairwise=CCMP`
+
+`ssid=**NETWORK**`
+
+`wpa_passphrase=**PASSWORD**`
+
 
 
 

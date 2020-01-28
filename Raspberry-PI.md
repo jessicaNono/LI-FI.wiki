@@ -58,7 +58,7 @@ Nous allons le renommer et ensuite créer un nouveau fichier:
 
 `sudo nano /etc/dnsmasq.conf`
 
-Une fois que c'est fait, Copier les lignes suivantes dans le nouveau fichier, ensuite sauvegarder:
+Une fois que c'est fait, copiez les lignes suivantes dans le nouveau fichier, ensuite sauvegardez le:
 
 `interface=wlan0`
 
@@ -71,7 +71,7 @@ Nous allons créer un nouveau fichier:
 
 `sudo nano /etc/hostapd/hostapd.conf`
 
-Copier les lignes suivantes dans le nouveau fichier, modifier "Network" et "Password" ensuite sauvegarder:
+Copiez les lignes suivantes dans le nouveau fichier, modifiez "Network" et "Password" ensuite sauvegardez:
 
 `interface=wlan0`
 
@@ -102,9 +102,9 @@ Copier les lignes suivantes dans le nouveau fichier, modifier "Network" et "Pass
 `wpa_passphrase=**PASSWORD**`
 
 
-Maintenant nous devons indiquer au système où se trouve le fichier de configuration:
+Maintenant, nous devons indiquer au système où se trouve le fichier de configuration:
 
-Nous allons à cet effet éditer le fichier /etc/default/hostapd, décommenter la ligne: #DAEMON_CONF="" et la modifier:
+Nous allons pour cela, éditer le fichier /etc/default/hostapd, décommenter la ligne: #DAEMON_CONF="" et la modifier:
 
 `sudo nano /etc/default/hostapd`
 

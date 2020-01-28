@@ -4,14 +4,14 @@
 
 Pour installer Raspbian qui est le système d'exploitation sous Raspberry Pi, il y'a un bon tutoriel sur le site officiel qui detaille toutes les étapes. Le lien: [Installation Raspbian](https://www.raspberrypi.org/documentation/installation/) 
 
-Lorsque c'est fait avant toute chose, il est impératif de "Update" le Système.
+Lorsque c'est fait avant toute chose, il est impératif d' "Update" le Système.
 
 `sudo apt-get update`
 
 `sudo apt-get upgrade`
 
 
-Après avoir fait un "Upgrade" il est conseillé de reboot le système avec  **`sudo reboot`**
+Après avoir fait un "Upgrade" il est conseillé de redemarrer le système avec  **`sudo reboot`**
 
 ## Installation de **hostpad** et **dnsmasq**
 

@@ -19,8 +19,20 @@ Ces deux programmes vous permettront de faire de votre Raspberry Pi un point d'a
 
 ***
 `sudo apt-get install hostapd`
+
+Hostapd s'appuie sur les protocoles IEEE 802.11 AP et IEEE 802.1X/WPA/WPA2/EAP/RADIUS authentificateur.
+Il permet la création d'un point d'accès Wi-Fi, technologie sans fil utilisée pour se connecter à un réseau informatique.
+
 ***
 `sudo apt-get install dnsmasq`
-***
 
+Dnsmasq est un serveur léger conçu pour fournir les services DNS, DHCP pour un petit réseau.
+
+***
+Pour la suite nous allons stop les deux services le temps de terminer la configuration.
+***
+`sudo systemctl stop hostapd`
+***
+`sudo systemctl stop dnsmasq`
+***
 

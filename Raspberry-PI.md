@@ -4,7 +4,7 @@
 
 Pour installer Raspbian qui est le système d'exploitation sous Raspberry Pi, il y'a un bon tutoriel sur le site officiel qui detaille toutes les étapes. Le lien: [Installation Raspbian](https://www.raspberrypi.org/documentation/installation/) 
 
-Lorsque c'est fait avant toute chose, il est impératif d' "Update" le Système.
+Lorsque c'est fait, avant toute chose, il est impératif d' "Update" le Système.
 
 `sudo apt-get update`
 
@@ -20,7 +20,7 @@ Ces deux programmes vous permettront de faire de votre Raspberry Pi un point d'a
 
 `sudo apt-get install hostapd`
 
-Hostapd s'appuie sur les protocoles IEEE 802.11 AP et IEEE 802.1X/WPA/WPA2/EAP/RADIUS authentificateur.
+Hostapd s'appuie sur les protocoles IEEE 802.11 AP et IEEE 802.1X/WPA/WPA2/EAP/RADIUS.
 Il permet la création d'un point d'accès Wi-Fi, technologie sans fil utilisée pour se connecter à un réseau informatique.
 
 
@@ -29,7 +29,7 @@ Il permet la création d'un point d'accès Wi-Fi, technologie sans fil utilisée
 Dnsmasq est un serveur léger conçu pour fournir les services DNS, DHCP pour un petit réseau.
 
 
-Pour la suite nous allons stop les deux services le temps de terminer la configuration.
+Pour la suite, nous allons stopper les deux services le temps de terminer la configuration.
 
 `sudo systemctl stop hostapd`
 
@@ -52,13 +52,13 @@ Pour la suite nous allons stop les deux services le temps de terminer la configu
 ***
 
 ## Configuration du serveur DHCP (dnsmasq)
-Nous n'allons pas utiliser le fichier par default, il contient beaucoup d'informations inutiles.
+Nous n'utiliserons pas le fichier par défaut car il contient beaucoup d'informations inutiles.
 Nous allons le renommer et ensuite créer un nouveau fichier:
 `sudo mv /etc/dnsmasq.conf /etc/dnsmasq.conf.orig`
 
 `sudo nano /etc/dnsmasq.conf`
 
-Copier les lignes suivantes dans le nouveau fichier, ensuite sauvegarder:
+Une fois que c'est fait, Copier les lignes suivantes dans le nouveau fichier, ensuite sauvegarder:
 
 `interface=wlan0`
 

@@ -35,4 +35,22 @@ Pour la suite nous allons stop les deux services le temps de terminer la configu
 ***
 `sudo systemctl stop dnsmasq`
 ***
+## Configuration d'une IP statique pour l'interface wlan0
+
+### Editer et modifier le fichier de configuration dhcpcd
+`sudo nano /etc/dhcpcd.conf`
+
+***
+`interface wlan0`
+
+`static ip_address=192.168.0.10/24`
+
+`denyinterfaces eth0`
+
+`denyinterfaces wlan0`
+
+***
+
+
+
 

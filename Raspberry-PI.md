@@ -125,3 +125,46 @@ Changer la ligne:  `#net.ipv4.ip_forward=1` en:  `net.ipv4.ip_forward=1`
 NOUS allons ajouter le masquage IP pour le trafic sortant sur eth0 à l'aide d'iptables:
 
 `sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE`
+ 
+Et enregistrer la nouvelle règle iptables:
+
+`sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"`
+
+À fin charger la règle au démarrage, nous devons modifier le fichier /etc/rc.local (sudo nano /etc/rc.local)et ajouter ce qui suit
+ligne juste au-dessus de la ligne `exit 0`:
+
+`iptables-restore < /etc/iptables.ipv4.nat`
+
+
+##  Activer la connection internet
+
+Notre Raspberry Pi à ce niveau agit comme un point d'accès auquel d'autres appareils peuvent se connecter. Cependant, ces appareils ne peuvent pas encore utiliser le Pi pour accéder à Internet. Pour rendre cela possible, nous devons construire un pont qui passera tout le trafic entre les interfaces wlan0 et eth0.
+
+### installer le package necéssaire
+
+`sudo apt-get install bridge-utils`  
+
+### Ajouter un nouveau pont(br1):
+
+`sudo brctl addbr br1`
+
+
+### Connecter l'interface eth0 au pont crée(bridge)
+
+` sudo brctl addif br1 eth0`
+
+### Editer le ficher "interfaces"  `sudo nano /etc/network/interfaces` et ajouter les lignes suivantes:
+
+`auto br1`
+
+`iface br1 inet manual`
+
+`bridge_ports eth0 wlan0`
+
+
+Wouhaaah nous avons terminé dernière chose à faire c'est de "reboot" le système 
+
+`sudo reboot`
+
+
+Maintenant, votre Pi devrait fonctionner comme un point d'accès sans fil. Éssayez de vous connecter à partir d'un autre ordinateur au réseau que vous avez créé.

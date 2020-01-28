@@ -44,11 +44,7 @@ Pour la suite nous allons stop les deux services le temps de terminer la configu
 
 `interface wlan0`
 
-`static ip_address=192.168.0.10/24`
-
-`denyinterfaces eth0`
-
-`denyinterfaces wlan0`
+`static ip_address=192.168.1.34/24`
 
 ***
 

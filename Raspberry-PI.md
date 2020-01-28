@@ -112,7 +112,16 @@ Nous allons à cet effet éditer le fichier /etc/default/hostapd, décommenter l
 `DAEMON_CONF="/etc/hostapd/hostapd.conf"`
 
 
+## Configuration du "Forwarding"
 
+L'idée ici est que lorsque vous vous connectez à votre Pi, il transfère le trafic sur votre câble Ethernet. Nous allons donc transférer wlan0 via un câble Ethernet à votre modem. Cela implique la modification d'un autre fichier de configuration:
 
+`sudo nano /etc/sysctl.conf`
 
+Changer la ligne:  `#net.ipv4.ip_forward=1` en:  `net.ipv4.ip_forward=1`
 
+## Ajouter une nouvelle règle dans "iptables"
+
+NOUS allons ajouter le masquage IP pour le trafic sortant sur eth0 à l'aide d'iptables:
+
+`sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE`

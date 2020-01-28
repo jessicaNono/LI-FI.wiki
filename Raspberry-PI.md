@@ -11,7 +11,7 @@ Lorsque c'est fait avant toute chose, il est impératif d' "Update" le Système.
 `sudo apt-get upgrade`
 
 
-Après avoir fait un "Upgrade" il est conseillé de redemarrer le système avec  **`sudo reboot`**
+Après avoir fait un "Upgrade", il est conseillé de redemarrer le système avec  **`sudo reboot`**
 
 ## Installation de **hostpad** et **dnsmasq**
 

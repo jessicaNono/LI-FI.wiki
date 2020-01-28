@@ -6,9 +6,21 @@ Pour installer Raspbian qu'il est le système d'exploitation sous Raspberry Pi, 
 
 Lorsque c'est fait avant toute chose, il est impératif de "Update" le Système.
 ***
-
 `sudo apt-get update`
+***
+`sudo apt-get upgrade`
 
 ***
+Après avoir fait un "Upgrade" il est conseillé de reboot le système avec  **`sudo reboot`**
 
-`sudo apt-get upgrade`
+## Installation de **hostpad** et **dnsmasq**
+
+Ces deux programmes vous permettront de faire de votre Raspberry Pi un point d'accès sans fil à votre réseau.
+
+***
+`sudo apt-get install hostapd`
+***
+`sudo apt-get install dnsmasq`
+***
+
+

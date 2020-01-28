@@ -121,7 +121,7 @@ Changer la ligne:  `#net.ipv4.ip_forward=1` en:  `net.ipv4.ip_forward=1`
 
 ## Ajouter une nouvelle règle dans "iptables"
 
-NOUS allons ajouter le masquage IP pour le trafic sortant sur eth0 à l'aide d'iptables:
+Nous allons ajouter le masquage IP pour le trafic sortant sur eth0 à l'aide d'iptables:
 
 `sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE`
  
@@ -129,8 +129,7 @@ Et enregistrer la nouvelle règle iptables:
 
 `sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"`
 
-À fin charger la règle au démarrage, nous devons modifier le fichier /etc/rc.local (sudo nano /etc/rc.local)et ajouter ce qui suit
-ligne juste au-dessus de la ligne `exit 0`:
+Afin de charger la règle au démarrage, nous devons modifier le fichier /etc/rc.local (sudo nano /etc/rc.local) et ajouter ce qui suit juste au-dessus de la ligne `exit 0`:
 
 `iptables-restore < /etc/iptables.ipv4.nat`
 
@@ -148,7 +147,7 @@ Notre Raspberry Pi à ce niveau agit comme un point d'accès auquel d'autres app
 `sudo brctl addbr br1`
 
 
-### Connecter l'interface eth0 au pont crée(bridge)
+### Connecter l'interface eth0 au pont créé(bridge)
 
 ` sudo brctl addif br1 eth0`
 
@@ -161,7 +160,7 @@ Notre Raspberry Pi à ce niveau agit comme un point d'accès auquel d'autres app
 `bridge_ports eth0 wlan0`
 
 
-Wouhaaah nous avons terminé dernière chose à faire c'est de "reboot" le système 
+Wouhaaah nous avons terminé. La dernière chose à faire c'est de redemarrer le système avec la commande suivant: 
 
 `sudo reboot`
 
